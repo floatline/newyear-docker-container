@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0c14">
+  <title>Снегурочка, где была · Реворк</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/newyear/style.css?v=4">
+  <script defer src="/newyear/form.js"></script>
+</head>
+<body class="guest">
+  <main>
+    <form id="upload" action="/newyear/api/photos" method="post" enctype="multipart/form-data" novalidate>
+      <header>
+        <h1>Снегурочка,<br><span>где была</span></h1>
+        <svg class="camera" viewBox="0 0 128 104" fill="none" aria-hidden="true">
+          <g transform="rotate(12 66 62)" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+            <path d="M26 35h12l6-10h32l6 10h18q10 0 10 10v38q0 10-10 10H26q-10 0-10-10V45q0-10 10-10Z"/>
+            <path d="M16 53h23m44 0h27M25 34v-6h9v6M54 34h12"/>
+            <circle cx="61" cy="63" r="23"/>
+            <circle cx="61" cy="63" r="15"/>
+            <path d="M52 62a9 9 0 0 1 7-8" stroke-linecap="round"/>
+            <circle cx="96" cy="44" r="2" fill="currentColor"/>
+          </g>
+          <path fill="currentColor" d="M99 0q1 18 15 19-14 1-15 19-2-18-16-19Q97 18 99 0ZM14 6q1 10 10 11-9 1-10 12Q13 18 4 17q9-1 10-11Zm104 22q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Z"/>
+        </svg>
+      </header>
+      <p class="prompt">самое необычное место, в котором вы бывали</p>
+      <div class="field">
+        <label for="name">Имя</label>
+        <input id="name" name="name" type="text" required maxlength="80" autocomplete="given-name"
+               placeholder="Например, Саша" aria-describedby="name-error">
+        <p class="error" id="name-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="place">Место</label>
+        <input id="place" name="place" type="text" required maxlength="150"
+               placeholder="Например, на льду Байкала" aria-describedby="place-error">
+        <p class="error" id="place-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="photo">Фотография</label>
+        <div class="picker">
+          <input id="photo" name="photo" type="file" required
+                 accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif"
+                 aria-labelledby="photo-action" aria-describedby="photo-info photo-error">
+          <svg id="photo-icon" class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 4H5a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-9M2 18l5-5 3 3 4-4 6 6M19 1v6m-3-3h6"/>
+            <circle cx="8" cy="9" r="1.5"/>
+          </svg>
+          <img id="preview" alt="Предпросмотр фотографии" hidden>
+          <div>
+            <span id="photo-action">Выбрать фото</span>
+            <span id="photo-info" aria-live="polite">JPEG, PNG, WebP, HEIC · до 20 МиБ</span>
+          </div>
+        </div>
+        <p class="error" id="photo-error" hidden></p>
+      </div>
+      <p class="error" id="upload-error" tabindex="-1" hidden></p>
+      <button class="primary" type="submit" aria-describedby="notice">
+        <span id="submit-label" aria-live="polite">Отправить фото</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 12h16m-7-7 7 7-7 7"/>
+        </svg>
+      </button>
+      <p id="notice">Фото, имя и место сразу станут доступны по ссылке и могут появиться на большом экране</p>
+    </form>
+    <section id="success" hidden>
+      <h1 tabindex="-1">Фото <span>отправлено</span></h1>
+      <a class="primary" id="gallery-link" rel="nofollow">Посмотреть общую галерею</a>
+      <button type="button">Отправить ещё</button>
+    </section>
+  </main>
+</body>
+</html>

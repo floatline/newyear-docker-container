@@ -1,0 +1,6 @@
+**
+!www/
+!apache.conf
+!uploads.ini
+**/.env
+**/.DS_Store

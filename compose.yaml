@@ -1,0 +1,15 @@
+name: newyear-hosting
+services:
+  site:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - type: bind
+        source: ./data
+        target: /var/newyear
+        bind:
+          create_host_path: false
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
